@@ -1,0 +1,153 @@
+<!doctype html><html lang="vi" translate="no"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Biology • Chu kì tim 3D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#041321;color:#eef9ff;font:16px Arial}main{max-width:1460px;margin:auto;padding:8px 14px}header,footer,nav{display:flex;gap:7px;align-items:center;flex-wrap:wrap}header img{width:41px}b{color:#76ead3}h1{font-size:20px;margin:0 auto 0 10px}button,select{border:1px solid #2d5369;background:#102b42;color:inherit;border-radius:9px;font:bold 14px Arial;padding:9px 13px;cursor:pointer}button:hover{border-color:#65edcf}.on{background:#69e9cd;color:#042932}nav{margin:8px 0}nav button{flex:1;min-width:112px}canvas{display:block;width:100%;height:min(50vw,calc(100dvh - 202px));min-height:340px;background:#091e31;border-radius:16px}footer{margin:9px 0}input{flex:1;accent-color:#60efd0;width:100px}small{display:block;font-weight:normal;margin-top:3px;font-size:.91em}a{color:#95e5dc}details{font-size:13px;color:#b1cddd;line-height:1.5}summary{cursor:pointer}body.big nav,body.big details{display:none}.big main>div{display:none}.big canvas{margin-top:6px;height:calc(100dvh - 122px)}@media(max-width:760px){main{padding:5px}header b{display:none}h1{font-size:15px;margin:0 auto}button,select{font-size:12px;padding:6px}nav button{min-width:28%}canvas,.big canvas{height:169vw;min-height:0}header img{width:30px}}
+canvas{object-fit:contain;cursor:grab;touch-action:pan-y}#hint{text-align:center;color:#a8c8dc;font-size:14px}nav button{min-width:26%}footer button{padding:8px} @media(max-width:760px){nav button{padding:5px;font-size:11px}}</style>
+<main><header><img src="data:image/webp;base64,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" alt="DTV"><b>Biology</b><h1 id="name"></h1><span id="lang"></span><button id="big"></button><button id="full">⛶</button></header>
+<nav id="tabs"></nav><canvas id="cv" aria-label="Mô hình 3D tim cắt bổ và các pha của chu kì tim"></canvas><footer><button id="play"></button><button id="reset" title="Đặt lại">↺</button><button id="hold"></button><input id="seek" type="range" min="0" max=".8" step=".001" aria-label="Thời gian trong chu kì"><select id="speed" aria-label="Tốc độ"><option value=".0625">1/16×</option><option value=".125" selected>1/8×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1">1×</option></select><button id="label"></button><button id="minus">−</button><button id="plus">+</button></footer><div id="hint"></div>
+<details><summary>Ghi chú · Notes</summary>Tim nhìn từ phía trước nên bên phải cơ thể nằm bên trái màn hình. Màu xanh quy ước chỉ máu nghèo oxygen. Mũi tên vàng chỉ hướng máu. Van nhĩ – thất gồm van ba lá bên phải và van hai lá bên trái. Van bán nguyệt nằm ở gốc động mạch phổi và động mạch chủ. Mô hình đơn giản hóa hình dạng, đường đi của mạch và thời điểm đóng mở van. Ở 75 nhịp/phút, một chu kì dài 60/75 = 0,8 giây. Ở tốc độ 1/8×, mỗi chu kì trên màn hình kéo dài 6,4 giây.<br>Front view. Blue indicates oxygen-poor blood. Anatomy and timing are schematic. The right and left ventricles eject together. <a href="https://www.nhlbi.nih.gov/health/heart/blood-flow" target="_blank" rel="noopener">NHLBI · Blood flow</a></details></main><script>const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d'),pi=Math.PI,T=2*pi,{sin,cos,exp,sqrt,max,min,abs}=Math
+let t=.12,l=0,run=true,hold=false,big=false,last=0,yaw=0,zoom=1,labels=true,prev=-1
+const M='#79f1d5',G='#ffcf73',P='#ff8e97',W='#f2faff',D='#091e31',B='#75d6ff',cols=[M,G,P],stages=['Joint diastole|Dãn chung','Atrial systole|Co tâm nhĩ','Ventricular systole|Co tâm thất'],start=[0,.4,.5,.8]
+function mode(){return t<.4?0:t<.5?1:2}
+function tr(s){let [a,b]=s.split('|');return !b?a:l===1?a:l===2?b:a+'<small>'+b+'</small>'}
+function txt(s,x,y,k=17,col=W){c.font='bold '+k+'px Arial';c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';c.fillText(s,x,y)}
+function label(s,x,y,k=17,col=W){let a=tr(s).replace('</small>','').split('<small>');a.forEach((v,i)=>txt(v,x,y+(i-(a.length-1)/2)*(k+3),i?k-1:k,i?'#d2e3f1':col))}
+function box(x,y,w,h,r,col){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=col;c.fill()}
+function dot(x,y,r,col){c.beginPath();c.arc(x,y,r,0,T);c.fillStyle=col;c.fill()}
+function line(p,col,w){c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=col;c.lineJoin=c.lineCap='round';c.lineWidth=w;c.stroke()}
+const layer=typeof document.createElement==='function'?document.createElement('canvas'):makeCanvas(700,600)
+layer.width=700;layer.height=600
+const lc=layer.getContext('2d'),im=lc.createImageData(700,600),pix=im.data,depth=new Float32Array(420000)
+const red=[223,50,56],blue=[36,143,212],flesh=[214,83,77],ivory=[255,213,165]
+function proj(x,y,z=0){return [350+((x-350)*cos(yaw)+z*sin(yaw))*zoom,300+(y-300)*zoom,z*cos(yaw)-(x-350)*sin(yaw)]}
+const texture=Float32Array.from({length:420000},(_,k)=>{let x=k%700,y=Math.floor(k/700);return .017*sin(y*.6+x*.48+2*sin(x*.1))+.017*sin(y*38+x*75)})
+function tri(a,b,d,col,grain){
+let u=b[0]-a[0],v=b[1]-a[1],w=b[2]-a[2],q=d[0]-a[0],r=d[1]-a[1],s=d[2]-a[2],nz=u*r-v*q
+if(abs(nz)<.001)return
+let spec;let X=max(0,Math.ceil(min(a[0],b[0],d[0]))),Y=max(0,Math.ceil(min(a[1],b[1],d[1]))),xx=min(699,max(a[0],b[0],d[0])),yy=min(599,max(a[1],b[1],d[1]))
+for(let y=Y;y<=yy;y++)for(let x=X;x<=xx;x++){
+let m=((x-a[0])*r-(y-a[1])*q)/nz,n=((y-a[1])*u-(x-a[0])*v)/nz
+if(m<-.0001||n<-.0001||m+n>1.0001)continue
+let z=a[2]+m*w+n*s,k=y*700+x;if(z<depth[k])continue
+depth[k]=z;k*=4
+let val=a[3]+(b[3]-a[3])*m+(d[3]-a[3])*n+(grain?texture[k>>2]:0)
+spec=a[4]+(b[4]-a[4])*m+(d[4]-a[4])*n;pix[k]=col[0]*val+spec;pix[k+1]=col[1]*val+spec;pix[k+2]=col[2]*val+spec;pix[k+3]=255}}
+function mesh(n,m,xyz,color,grain=false){
+let grid=Array.from({length:n+1},(_,i)=>Array.from({length:m+1},(_,j)=>proj(...xyz(i/n,j/m))))
+for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){
+let a=grid[i][j],b=grid[max(0,i-1)][j],d=grid[min(n,i+1)][j],e=grid[i][max(0,j-1)],f=grid[i][min(m,j+1)]
+let u=d[0]-b[0],v=d[1]-b[1],w=d[2]-b[2],q=f[0]-e[0],r=f[1]-e[1],s=f[2]-e[2],nz=u*r-v*q,nx=v*s-w*r,ny=w*q-u*s,h=Math.sign(nz)/(sqrt(nx*nx+ny*ny+nz*nz)||1)
+a[3]=.44+.58*max(0,(-.43*nx-.57*ny+.7*nz)*h)+.28*(1-abs(nz*h))**3
+a[4]=max(0,(-.24*nx-.31*ny+.92*nz)*h)**22*89
+if(i&&j){let col=typeof color==='function'?color(i/n,j/m):color,prev=grid[i-1];tri(prev[j-1],prev[j],a,col,grain);tri(a,grid[i][j-1],prev[j-1],col,grain)}}
+}
+function at(path,f){
+let h=min(.999999,max(0,f))*(path.length-1),i=Math.floor(h),u=h-i,A=path[max(0,i-1)],b=path[i],d=path[i+1],e=path[min(path.length-1,i+2)]
+return b.map((x,j)=>x+.5*u*((d[j]-A[j])+u*((2*A[j]-5*x+4*d[j]-e[j])+u*(-A[j]+3*x-3*d[j]+e[j]))))}
+function pipe(path,r,col,z=12){
+mesh(typeof z==="function"?24:9,16,(u,v)=>{let [x,y]=at(path,u),[a,b]=at(path,u-.001),[d,e]=at(path,u+.001),o=Math.atan2(e-b,d-a),f=r*cos(v*T);return [x+f*sin(o),y-f*cos(o),(typeof z==="function"?z(u):z)+r*sin(v*T)]},col,true)}
+const av=[[[228,244],[237,310],[263,380],[288,419]],[[476,240],[474,310],[460,380],[441,436]]],out=[[[286,410],[310,366],[319,269],[318,170],[265,113],[111,96]],[[432,430],[400,362],[389,250],[390,141],[435,82],[512,85],[558,149]]],veins=[[[170,38],[172,155],[187,219],[223,246]],[[122,451],[126,343],[161,272],[218,247]],[[619,193],[543,199],[478,241]],[[615,261],[548,256],[478,241]]]
+function smooth(a,b,x){let f=min(1,max(0,(x-a)/(b-a)));return f*f*(3-2*f)}
+function heart(){
+depth.fill(-999);pix.fill(0)
+let fill=.72*smooth(.075,.345,t)+.28*smooth(.4,.5,t)-smooth(.55,.798,t),ac=smooth(.4,.5,t)-smooth(.5,.7,t),pump=1-fill
+let A=t>=.075&&t<.5,S=t>=.55
+for(let j=0;j<4;j++)pipe(veins[j],j<2?23:16,j<2?blue:red,u=>-31-65*u**5)
+for(let j=0;j<3;j++)pipe([[433+26*j,82],[423+29*j,50],[419+32*j,21]],10,red,-20)
+mesh(36,24,(u,v)=>{let y=174+u*(390-pump*27),R=202*Math.pow(sin(pi*u),.55)*(1.19-.6*u)*(1-.065*pump)
+return [332+87*u*u+R*cos(T*v),y,-158+R*.51*sin(T*v)]},[180,57,54],true)
+for(let j=0;j<4;j++){
+let side=j%2,vent=j>=2,x=vent?side?437:273:side?470:229,y=vent?406-10*pump:241,rx=vent?side?115:110:102-13*ac,ry=vent?side?158-17*pump:129-17*pump:94-12*ac
+let R=vent?(side?.67:.76)-.15*pump:.8-.09*ac,tilt=vent?side?-.18:.4:side?-.18:.12
+function xy(f,v,z){let a=T*v,dy=sin(a),dx=cos(a),w=1-(vent?.22:.04)*dy
+return [x+f*(rx*w*dx+tilt*ry*dy),y+f*ry*dy,z]}
+mesh(50,17,(v,u)=>{let a=u*pi;return xy(R+(1-R)*(.5+.5*cos(a)),v,21+(vent?31:23)*sin(a)+3*sin(v*T*5))},(v,u)=>u<.2?[165,41,41]:u>.8?[181,59,58]:flesh,true)
+mesh(50,11,(v,u)=>xy(u*(R+.04),v,17-60*(1-u*u)+4*sin(v*T*9)*u*u), (v,u)=>{let b=side?red:blue;return b.map(x=>x*(.85+.17*sin(pi*u)-.35*u**6))})
+}
+for(let j=0;j<2;j++){
+let color=j?red:blue
+pipe(av[j].slice(0,3),23,color,u=>33-112*(2*u-1)**4)
+pipe(out[j].slice(1),j?25:23,color,u=>57-130*(1-u)**21)
+let x=j?474:237,y=311
+for(let d of [-1,1]){
+let end=x+d*(A?18:0)
+pipe([[x+26*d,y-6],[x+16*d,y+3],[end,y+(A?24:7)]],4,ivory,65)
+pipe([[end,y+(A?24:7)],[x+d*23+(j?-8:11),375]],1.25,ivory,64)
+x=j?474:237
+let X=j?391:317;pipe([[X+d*22,297],[X+d*15,288],[X+d*(S?17:0),S?273:284]],4,ivory,88)
+}}
+lc.putImageData(im,0,0);c.drawImage(layer,0,0)
+function flow(path,z,f,num){
+for(let i=0;i<num;i++){
+let u=(i+f)%num/num
+if(z<0&&path===veins[0]&&u>.1&&u<.31)continue;let [x,y]=proj(...at(path,u),z),[a,b]=proj(...at(path,u+.015),z)
+c.save();c.translate(x,y);c.rotate(Math.atan2(b-y,a-x));let pts=[[-8,-6],[0,0],[-8,6]];line(pts,'#081933aa',6);line(pts,'#fff5b7',3.3);c.restore()}}
+for(let path of veins)flow(path,-4,t*4/.8,path.length===4?4:3)
+for(let j=0;j<2;j++){if(A)flow(av[j],72,(t-.075)*12,4);if(S)flow(out[j],77,(t-.55)*24,7)}
+if(labels){
+function call(s,x,y,X,Y,col,z=40){let pt=proj(X,Y,z);line([[x+(x<350?65:-65),y],pt],'#e1f4ff99',1.5);dot(...pt.slice(0,2),3.3,col);box(x-71,y-24,142,48,10,'#071b30eb');label(s,x,y,15,col)}
+call('Pulmonary artery|Động mạch phổi',84,46,210,103,B)
+call('Aorta|Động mạch chủ',609,48,520,90,P)
+call('Right atrium|Tâm nhĩ phải',81,209,223,221,B)
+call('Left atrium|Tâm nhĩ trái',615,311,480,250,P)
+call('Right ventricle|Tâm thất phải',100,499,283,441,B)
+call('Left ventricle|Tâm thất trái',609,503,449,456,P)}
+}
+const notes=[
+['Both ventricles relax. Pressure falls.','Hai tâm thất dãn, áp suất trong thất giảm.','Both valve groups are briefly closed.','Hai nhóm van cùng đóng trong chốc lát.'],
+['Blood flows through the relaxed atria.','Máu từ tĩnh mạch về hai tâm nhĩ,','It fills the ventricles passively.','rồi tự chảy xuống hai tâm thất.'],
+['Both atria contract together.','Hai tâm nhĩ cùng co,','They complete ventricular filling.','đẩy thêm máu xuống hai tâm thất.'],
+['The ventricles begin to contract.','Hai tâm thất bắt đầu co.','Pressure rises before blood leaves.','Áp suất tăng, máu chưa ra động mạch.'],
+['Right ventricle → lungs','Thất phải → động mạch phổi → phổi','Left ventricle → body','Thất trái → động mạch chủ → cơ thể']]
+function draw(){
+let mobile=cv.height>cv.width,i=mode(),a=t>=.075&&t<.5,b=t>=.55,j=t<.075?0:t<.4?1:t<.5?2:b?4:3
+c.setTransform(1,0,0,1,0,0);c.fillStyle='#051625';c.fillRect(0,0,cv.width,cv.height);c.scale(cv.width/(mobile?700:1200),cv.width/(mobile?700:1200))
+c.save();box(0,0,700,600,22,D);c.clip();let g=c.createRadialGradient(350,302,50,350,302,350);g.addColorStop(0,'#28415a');g.addColorStop(1,D);c.fillStyle=g;c.fillRect(0,0,700,600);heart();c.restore()
+txt(l===1?'●  O₂-poor':'●  Nghèo O₂',223,576,17,B);txt(l===1?'●  O₂-rich':'●  Giàu O₂',475,576,17,P)
+c.save();c.translate(mobile?105:710,mobile?610:0)
+box(0,0,490,600,20,'#0d263b')
+label(stages[i],245,39,23,cols[i])
+let X=130,Y=183
+for(let k=0;k<3;k++){
+c.beginPath();c.arc(X,Y,84,start[k]*T/.8-pi/2+.025,start[k+1]*T/.8-pi/2-.025);c.strokeStyle=cols[k];c.lineWidth=16;c.lineCap='butt';c.stroke()
+let y=112+k*69;box(246,y-28,230,59,10,k===i?'#234159':'#102c43');label(stages[k],327,y,15,cols[k]);txt(['0.4 s','0.1 s','0.3 s'][k],441,y,17,cols[k])}
+let theta=t*T/.8-pi/2;dot(X+84*cos(theta),Y+84*sin(theta),11,D);dot(X+84*cos(theta),Y+84*sin(theta),7,W)
+txt(t.toFixed(2)+' s',X,Y-14,26,cols[i]);txt('/ 0.80 s',X,Y+14,16,W)
+for(let k=0;k<2;k++){let open=k?b:a,y=330+k*67;box(16,y-30,458,60,11,'#061c2e')
+for(let d of [-1,1])line([[68+d*23,y-12],[68+d*14,y-5],[68+d*(open?17:0),y+(open?13:3)]],G,5)
+if(open){line([[68,y-15],[68,y+14]],M,3);line([[62,y+7],[68,y+14],[74,y+7]],M,3)}
+label(k?'Semilunar valves|Van bán nguyệt':'AV valves|Van nhĩ – thất',220,y,18)
+label(open?'Open|Mở':'Closed|Đóng',406,y,17,open?M:P)}
+box(16,445,458,138,14,'#14364b')
+for(let k=0;k<2;k++)label(notes[j][k*2]+'|'+notes[j][k*2+1],245,482+61*k,18,k?G:W)
+c.restore()}
+function ui(){
+$('name').innerHTML=tr('Cardiac cycle|Chu kì tim')
+function group(id,arr,n,cb){$(id).innerHTML=arr.map((s,j)=>'<button class="'+(j===n?'on':'')+'">'+tr(s)+'</button>').join('');[...$(id).children].forEach((b,j)=>b.onclick=()=>{cb(j);ui()})}
+group('lang',['EN · VI','EN','VI'],l,j=>l=j)
+group('tabs',stages,mode(),j=>{t=[.16,.442,.62][j];run=false})
+$('play').textContent=run?l===1?'Ⅱ Pause':'Ⅱ Dừng':l===1?'▶ Play':'▶ Phát'
+$('big').textContent=big?l===1?'Study':'Học tập':l===1?'Present':'Trình chiếu'
+$('hold').textContent=l===1?'Loop phase':'Lặp pha';$('hold').className=hold?'on':''
+$('label').textContent=l===1?'Labels':'Nhãn';$('label').className=labels?'on':''
+$('hint').textContent=l===1?'Drag to rotate • Select a phase to pause • 75 beats/min':'Kéo hình tim để xoay • Chọn một pha để dừng quan sát • 75 nhịp/phút'
+prev=mode();$('seek').value=t;draw()}
+$('play').onclick=()=>{run=!run;ui()}
+$('reset').onclick=()=>{run=true;hold=false;t=0;zoom=1;yaw=0;ui()}
+$('hold').onclick=()=>{hold=!hold;ui()}
+$('label').onclick=()=>{labels=!labels;ui()}
+$('seek').oninput=e=>{t=Math.min(.79999,+e.target.value);run=false;ui()}
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>$('full').textContent='F11')
+$('big').onclick=()=>{big=!big;document.body.classList.toggle('big',big);ui()}
+$('plus').onclick=()=>{zoom=min(1.45,zoom+.1);draw()}
+$('minus').onclick=()=>{zoom=max(.8,zoom-.1);draw()}
+let drag=null
+cv.onpointerdown=e=>{drag=[e.clientX,yaw];cv.setPointerCapture(e.pointerId)}
+cv.onlostpointercapture=cv.onpointercancel=cv.onpointerup=()=>drag=null
+cv.onpointermove=e=>{if(drag){yaw=max(-.53,min(.53,drag[1]+(e.clientX-drag[0])*.005));if(!run)draw()}}
+function resize(){let mobile=innerWidth<=760;cv.width=mobile?700:1200;cv.height=mobile?1210:600;draw()}
+function frame(ms){if(run&&last){let a=mode(),step=Math.min(.4,(ms-last)/1000)* +$('speed').value;t+=step
+if(hold&&t>=start[a+1])t=start[a]+(t-start[a])%(start[a+1]-start[a]);t%=.8
+if(mode()!==prev)ui();else draw();$('seek').value=t}
+last=ms;requestAnimationFrame(frame)}
+window.onresize=resize;resize();ui();requestAnimationFrame(frame)
+</script></html>
